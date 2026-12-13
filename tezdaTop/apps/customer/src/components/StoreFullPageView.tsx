@@ -2861,7 +2861,7 @@ export function StoreFullPageView({
                   type="text"
                   value={editStoreForm.phone}
                   onChange={(e) => setEditStoreForm(f => ({ ...f, phone: e.target.value }))}
-                  placeholder="+998 90 123 45 67"
+                  placeholder="+998 70 553 30 31"
                   className="w-full p-2.5 bg-[#F3F6F3] dark:bg-[#1A2822] border border-[#DCE5DF] dark:border-[#2A3F36] rounded-xl text-xs font-semibold text-[#172C28] dark:text-white focus:bg-white dark:focus:bg-[#16241E] focus:outline-none focus:border-[#116B50]"
                 />
               </div>

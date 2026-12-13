@@ -37,7 +37,7 @@ function requireDealer(req: Request, res: Response, next: () => void) {
       companyName: user.fullName || 'Distribyutor',
       contactName: user.fullName || 'Distribyutor',
       login: user.email.includes('@') ? user.email.split('@')[0] : user.email,
-      phone: user.phone || '+998 90 123 45 67',
+      phone: user.phone || '+998 70 553 30 31',
       status: user.status === 'ACTIVE' ? 'ACTIVE' : 'SUSPENDED',
       allowExperimentalMap: true,
       region: 'Toshkent shahri',

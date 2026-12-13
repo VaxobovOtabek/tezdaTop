@@ -2918,7 +2918,7 @@ export function ModeratorApp() {
                         </div>
                         <div className="flex items-center gap-2">
                           <Phone className="w-4 h-4 text-[#116B50] shrink-0" />
-                          <span>{app.phone || '+998 90 123 45 67'}</span>
+                          <span>{app.phone || '+998 70 553 30 31'}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <Compass className="w-4 h-4 text-[#116B50] shrink-0" />
@@ -4784,7 +4784,7 @@ export function ModeratorApp() {
                 required
                 value={newUserForm.phone}
                 onChange={(e) => setNewUserForm({ ...newUserForm, phone: formatUzPhone(e.target.value) })}
-                placeholder="+998 90 123 45 67"
+                placeholder="+998 70 553 30 31"
                 className="w-full p-2.5 rounded-xl border border-[#DCE5DF] dark:border-[#273B32] bg-[#F9FAF9] dark:bg-[#16241E] text-[#172C28] dark:text-[#E8F2EC] font-mono"
               />
             </div>

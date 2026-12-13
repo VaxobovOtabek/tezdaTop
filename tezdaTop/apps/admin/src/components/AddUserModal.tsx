@@ -129,7 +129,7 @@ export const AddUserModal: React.FC<AddUserModalProps> = React.memo(({
               required
               value={form.phone}
               onChange={(e) => setForm(prev => ({ ...prev, phone: formatUzPhone(e.target.value) }))}
-              placeholder="+998 90 123 45 67"
+              placeholder="+998 70 553 30 31"
               className="w-full p-2.5 rounded-xl border border-[#DCE5DF] dark:border-[#273B32] bg-[#F9FAF9] dark:bg-[#16241E] text-[#172C28] dark:text-[#E8F2EC] font-mono"
             />
           </div>

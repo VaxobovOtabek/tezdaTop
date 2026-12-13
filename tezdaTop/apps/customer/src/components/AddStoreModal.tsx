@@ -563,7 +563,7 @@ export const AddStoreModal: React.FC<AddStoreModalProps> = ({
                 <input
                   type="tel"
                   required
-                  placeholder="+998 90 123 45 67"
+                  placeholder="+998 70 553 30 31"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full h-11 pl-9 pr-3 rounded-2xl bg-slate-50 dark:bg-[#1A2822] border border-slate-200 dark:border-[#273B32] text-xs font-semibold focus:outline-none focus:border-[#087F5B] dark:focus:border-[#4ADE80]"

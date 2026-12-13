@@ -380,7 +380,7 @@ export function UnifiedUserProfileModal({
                 type="text"
                 value={reqPhone}
                 onChange={(e) => setReqPhone(e.target.value)}
-                placeholder="+998 90 123 45 67"
+                placeholder="+998 70 553 30 31"
                 className="w-full h-10 px-3 bg-white dark:bg-[#16241E] border border-[#DCE5DF] dark:border-[#2A3F36] rounded-xl text-xs text-[#172C28] dark:text-[#E8F2EC]"
               />
             </div>

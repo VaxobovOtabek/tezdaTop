@@ -40,6 +40,15 @@ import {
   Truck
 } from 'lucide-react';
 import { MinimalCustomerMapWidget } from './components/MinimalCustomerMapWidget';
+import { HelpPage } from './components/HelpPage';
+
+declare global {
+  namespace JSX {
+    interface IntrinsicElements {
+      [elementName: string]: any;
+    }
+  }
+}
 
 const UZBEKISTAN_REGIONS = [
   'Sirdaryo viloyati',
@@ -241,6 +250,7 @@ const PORTALS = [
 
 export function LandingApp() {
   const { t, lang } = useTranslation();
+  const [currentPath, setCurrentPath] = useState<string>(() => window.location.pathname);
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     return localStorage.getItem('yaqintop_theme') === 'dark';
   });
@@ -257,6 +267,12 @@ export function LandingApp() {
     setIsDarkMode(next);
     localStorage.setItem('yaqintop_theme', next ? 'dark' : 'light');
   };
+
+  useEffect(() => {
+    const handlePopState = () => setCurrentPath(window.location.pathname);
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   useEffect(() => {
     if (isDarkMode) {
@@ -340,6 +356,20 @@ export function LandingApp() {
   };
 
   const displayRegion = getShortRegionName(selectedRegion);
+
+  if (currentPath === '/help' || currentPath.startsWith('/help/')) {
+    return (
+      <HelpPage
+        isDarkMode={isDarkMode}
+        onToggleDarkMode={toggleDarkMode}
+        onNavigateHome={() => {
+          window.history.pushState({}, '', '/');
+          setCurrentPath('/');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }}
+      />
+    );
+  }
 
   return (
     <div className={`min-h-screen flex flex-col font-sans transition-colors duration-200 overflow-x-hidden w-full max-w-full ${isDarkMode ? 'dark bg-[#0A120E] text-[#E8F2EC]' : 'bg-[#FAFCFA] text-[#172C28]'}`}>
@@ -1264,18 +1294,13 @@ export function LandingApp() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 lg:gap-6">
             {/* Step 1 */}
             <div className="flex flex-col items-start text-left">
-              <div className="flex items-center gap-2.5 mb-3 sm:mb-3.5">
-                <div className="relative shrink-0 w-9 sm:w-10 h-12 sm:h-13 flex items-start justify-center">
-                  <svg viewBox="0 0 40 52" className="w-9 sm:w-10 h-12 sm:h-13 text-[#116B50] dark:text-[#22C55E]" fill="currentColor">
-                    <path d="M20 0C8.95 0 0 8.95 0 20C0 32.5 17.8 49.6 18.9 50.8C19.5 51.4 20.5 51.4 21.1 50.8C22.2 49.6 40 32.5 40 20C40 8.95 31.05 0 20 0Z" />
-                  </svg>
-                  <div className="absolute top-[5px] sm:top-[6px] w-5 sm:w-5.5 h-5 sm:h-5.5 rounded-full bg-white flex items-center justify-center shadow-xs">
-                    <span className="font-black text-xs text-[#116B50]">1</span>
-                  </div>
+              <div className="relative mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-[#1A2E24] border border-emerald-500/20 text-[#116B50] dark:text-[#4ADE80] flex items-center justify-center shadow-xs">
+                  <Search className="w-5 h-5" />
                 </div>
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 dark:bg-[#1A2E24] border border-emerald-500/20 text-[#116B50] dark:text-[#4ADE80] flex items-center justify-center shrink-0">
-                  <Search className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
+                <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#116B50] dark:bg-[#22C55E] text-white text-xs font-bold flex items-center justify-center shadow-sm ring-2 ring-white dark:ring-[#0E1713]">
+                  1
+                </span>
               </div>
               <h4 className="text-sm sm:text-lg font-extrabold text-[#116B50] dark:text-[#4ADE80] leading-snug mb-1.5 sm:mb-2">
                 {t('Tovarni qidirish va lokatsiya')}
@@ -1287,18 +1312,13 @@ export function LandingApp() {
 
             {/* Step 2 */}
             <div className="flex flex-col items-start text-left">
-              <div className="flex items-center gap-2.5 mb-3 sm:mb-3.5">
-                <div className="relative shrink-0 w-9 sm:w-10 h-12 sm:h-13 flex items-start justify-center">
-                  <svg viewBox="0 0 40 52" className="w-9 sm:w-10 h-12 sm:h-13 text-[#116B50] dark:text-[#22C55E]" fill="currentColor">
-                    <path d="M20 0C8.95 0 0 8.95 0 20C0 32.5 17.8 49.6 18.9 50.8C19.5 51.4 20.5 51.4 21.1 50.8C22.2 49.6 40 32.5 40 20C40 8.95 31.05 0 20 0Z" />
-                  </svg>
-                  <div className="absolute top-[5px] sm:top-[6px] w-5 sm:w-5.5 h-5 sm:h-5.5 rounded-full bg-white flex items-center justify-center shadow-xs">
-                    <span className="font-black text-xs text-[#116B50]">2</span>
-                  </div>
+              <div className="relative mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-[#1A2E24] border border-emerald-500/20 text-[#116B50] dark:text-[#4ADE80] flex items-center justify-center shadow-xs">
+                  <FileText className="w-5 h-5" />
                 </div>
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 dark:bg-[#1A2E24] border border-emerald-500/20 text-[#116B50] dark:text-[#4ADE80] flex items-center justify-center shrink-0">
-                  <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
+                <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#116B50] dark:bg-[#22C55E] text-white text-xs font-bold flex items-center justify-center shadow-sm ring-2 ring-white dark:ring-[#0E1713]">
+                  2
+                </span>
               </div>
               <h4 className="text-sm sm:text-lg font-extrabold text-[#116B50] dark:text-[#4ADE80] leading-snug mb-1.5 sm:mb-2">
                 {t('Narx va qoldiqni solishtirish')}
@@ -1310,18 +1330,13 @@ export function LandingApp() {
 
             {/* Step 3 */}
             <div className="flex flex-col items-start text-left">
-              <div className="flex items-center gap-2.5 mb-3 sm:mb-3.5">
-                <div className="relative shrink-0 w-9 sm:w-10 h-12 sm:h-13 flex items-start justify-center">
-                  <svg viewBox="0 0 40 52" className="w-10 h-13 text-[#116B50] dark:text-[#22C55E]" fill="currentColor">
-                    <path d="M20 0C8.95 0 0 8.95 0 20C0 32.5 17.8 49.6 18.9 50.8C19.5 51.4 20.5 51.4 21.1 50.8C22.2 49.6 40 32.5 40 20C40 8.95 31.05 0 20 0Z" />
-                  </svg>
-                  <div className="absolute top-[5px] sm:top-[6px] w-5 sm:w-5.5 h-5 sm:h-5.5 rounded-full bg-white flex items-center justify-center shadow-xs">
-                    <span className="font-black text-xs text-[#116B50]">3</span>
-                  </div>
+              <div className="relative mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-[#1A2E24] border border-emerald-500/20 text-[#116B50] dark:text-[#4ADE80] flex items-center justify-center shadow-xs">
+                  <Navigation className="w-5 h-5" />
                 </div>
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 dark:bg-[#1A2E24] border border-emerald-500/20 text-[#116B50] dark:text-[#4ADE80] flex items-center justify-center shrink-0">
-                  <Navigation className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
+                <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#116B50] dark:bg-[#22C55E] text-white text-xs font-bold flex items-center justify-center shadow-sm ring-2 ring-white dark:ring-[#0E1713]">
+                  3
+                </span>
               </div>
               <h4 className="text-sm sm:text-lg font-extrabold text-[#116B50] dark:text-[#4ADE80] leading-snug mb-1.5 sm:mb-2">
                 {t('Xaritada qulay yo‘l olish')}
@@ -1333,18 +1348,13 @@ export function LandingApp() {
 
             {/* Step 4 */}
             <div className="flex flex-col items-start text-left">
-              <div className="flex items-center gap-2.5 mb-3 sm:mb-3.5">
-                <div className="relative shrink-0 w-9 sm:w-10 h-12 sm:h-13 flex items-start justify-center">
-                  <svg viewBox="0 0 40 52" className="w-10 h-13 text-[#116B50] dark:text-[#22C55E]" fill="currentColor">
-                    <path d="M20 0C8.95 0 0 8.95 0 20C0 32.5 17.8 49.6 18.9 50.8C19.5 51.4 20.5 51.4 21.1 50.8C22.2 49.6 40 32.5 40 20C40 8.95 31.05 0 20 0Z" />
-                  </svg>
-                  <div className="absolute top-[5px] sm:top-[6px] w-5 sm:w-5.5 h-5 sm:h-5.5 rounded-full bg-white flex items-center justify-center shadow-xs">
-                    <span className="font-black text-xs text-[#116B50]">4</span>
-                  </div>
+              <div className="relative mb-4">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-[#1A2E24] border border-emerald-500/20 text-[#116B50] dark:text-[#4ADE80] flex items-center justify-center shadow-xs">
+                  <ShoppingBag className="w-5 h-5" />
                 </div>
-                <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-emerald-50 dark:bg-[#1A2E24] border border-emerald-500/20 text-[#116B50] dark:text-[#4ADE80] flex items-center justify-center shrink-0">
-                  <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5" />
-                </div>
+                <span className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#116B50] dark:bg-[#22C55E] text-white text-xs font-bold flex items-center justify-center shadow-sm ring-2 ring-white dark:ring-[#0E1713]">
+                  4
+                </span>
               </div>
               <h4 className="text-sm sm:text-lg font-extrabold text-[#116B50] dark:text-[#4ADE80] leading-snug mb-1.5 sm:mb-2">
                 {t('Xaridni yakunlash va baholash')}
@@ -1376,6 +1386,61 @@ export function LandingApp() {
       </section>
 
       {/* 11. FOOTER */}
+      {/* PROJECT HELP / SUPPORT BANNER */}
+      <section className="px-3 sm:px-6 lg:px-12 pb-10 sm:pb-12">
+        <div className="max-w-7xl mx-auto">
+          <a
+            href="/help"
+            onClick={(e) => {
+              e.preventDefault();
+              window.history.pushState({}, '', '/help');
+              setCurrentPath('/help');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="group block rounded-3xl bg-gradient-to-r from-[#116B50] via-[#0E5942] to-[#083B2C] text-white p-6 sm:p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-white/10"
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <div className="space-y-2 max-w-2xl">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold text-emerald-100">
+                  <Heart className="w-3.5 h-3.5 text-emerald-300" />
+                  <span>
+                    {lang === 'ru'
+                      ? 'Поддержать проект'
+                      : lang === 'en'
+                        ? 'Support the project'
+                        : 'Loyihani qo‘llab-quvvatlash'}
+                  </span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight">
+                  {lang === 'ru'
+                    ? 'Внесите свой вклад в развитие YaqinTop'
+                    : lang === 'en'
+                      ? 'Contribute to the growth of YaqinTop'
+                      : 'YaqinTop rivojiga o‘z hissangizni qo‘shing'}
+                </h2>
+                <p className="text-sm sm:text-base text-emerald-50/90 leading-relaxed">
+                  {lang === 'ru'
+                    ? 'Присоединяйтесь к команде проекта, делитесь идеями или сделайте добровольный донат на серверы и развитие.'
+                    : lang === 'en'
+                      ? 'Join the project team, share your ideas, or make an optional donation for servers and development.'
+                      : 'Loyiha jamoasiga qo‘shiling, taklif bering yoki server va rivojlantirish xarajatlari uchun ixtiyoriy donat qiling.'}
+                </p>
+              </div>
+              <div className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-[#116B50] font-bold text-sm sm:text-base shrink-0 group-hover:bg-emerald-50 transition-colors self-start sm:self-center">
+                <span>
+                  {lang === 'ru'
+                    ? 'Страница помощи'
+                    : lang === 'en'
+                      ? 'Help page'
+                      : 'Yordam berish sahifasi'}
+                </span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </div>
+          </a>
+        </div>
+      </section>
+
       <footer className="mt-auto bg-white dark:bg-[#0E1713] border-t border-[#DCE5DF] dark:border-[#22332C] pt-10 sm:pt-12 pb-8 px-3 sm:px-6 lg:px-12 transition-colors">
         <div className="max-w-7xl mx-auto flex flex-col gap-8 sm:gap-10">
           {/* Quick Portal Access Ribbon in Footer */}
@@ -1505,7 +1570,7 @@ export function LandingApp() {
                 </li>
                 <li className="flex items-center gap-1.5">
                   <Phone className="w-3.5 h-3.5 text-[#116B50] dark:text-[#4ADE80] shrink-0" />
-                  <span>+998 90 123 45 67</span>
+                  <span>+998 70 553 30 31</span>
                 </li>
               </ul>
             </div>

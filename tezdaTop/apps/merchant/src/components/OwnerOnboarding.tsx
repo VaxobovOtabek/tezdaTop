@@ -325,7 +325,7 @@ export function OwnerOnboarding({ onCreated, onLogin }: { onCreated: (data: any,
         autoComplete={key === 'password' ? 'new-password' : key === 'email' ? 'username' : undefined}
         placeholder={
           key === 'phone'
-            ? '+998 90 123 45 67'
+            ? '+998 70 553 30 31'
             : key === 'email'
             ? 'Masalan: login123 yoki admin_user'
             : key === 'inn'

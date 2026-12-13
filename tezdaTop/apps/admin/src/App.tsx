@@ -3060,7 +3060,7 @@ export function AdminPortalApp({ portalMode = 'admin', initialTab }: AdminPortal
                         </div>
                         <div className="flex items-center gap-2">
                           <Phone className="w-4 h-4 text-[#116B50] shrink-0" />
-                          <span>{app.phone || '+998 90 123 45 67'}</span>
+                          <span>{app.phone || '+998 70 553 30 31'}</span>
                         </div>
                         <div className="flex items-center gap-2">
                           <Compass className="w-4 h-4 text-[#116B50] shrink-0" />

@@ -110,7 +110,7 @@ adminOrgsRouter.post('/organizations', requireStaffRole(['ADMIN', 'SUPERADMIN'])
     city: city || 'Yunusobod',
     district: district || '',
     address: finalAddress || 'O‘zbekiston',
-    phone: phone || '+998 90 123 45 67',
+    phone: phone || '+998 70 553 30 31',
     location: {
       lat: parseFloat(lat || '41.311081'),
       lng: parseFloat(lng || '69.240562')
