@@ -26,7 +26,7 @@ interface HelpPageProps {
   onNavigateHome: () => void;
 }
 
-const DONATION_CARD = '8600 4929 8985 6048';
+const DONATION_CARD = '6262570037721703';
 const DONATION_OWNER = 'Vaxobov O.';
 const AUTHOR_PHONE = '+998 70 553 30 31';
 const AUTHOR_TELEGRAM = 'https://t.me/+qDPSgjb8uhxjYzc6';
